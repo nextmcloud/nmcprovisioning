@@ -25,6 +25,7 @@ on:
         - master
         - stable33
         - stable33-custom
+        - stable35
     increment:
       description: 'Release increment'
       required: true
