@@ -23,6 +23,7 @@ on:
         description: Branch to build a package from
         options: 
           - master
+          - stable35
           - stable33
           - stable33-custom
       increment:
