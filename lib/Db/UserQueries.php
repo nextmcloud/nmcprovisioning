@@ -50,7 +50,7 @@ class UserQueries {
 			$qb->setMaxResults($limit);
 		}
 
-		$result = $qb->execute();
+		$result = $qb->executeQuery();
 
 		$uids = [];
 		while ($row = $result->fetch()) {
@@ -90,7 +90,7 @@ class UserQueries {
 			->andWhere($qb->expr()->eq('appid', $qb->createNamedParameter(Application::APP_ID)))
 			->andWhere($keyExpression);
 
-		$result = $qb->execute();
+		$result = $qb->executeQuery();
 
 		$values = [];
 		while ($row = $result->fetch()) {
@@ -132,7 +132,7 @@ class UserQueries {
 			->where($qb->expr()->eq('userid', $qb->createNamedParameter($userId)))
 			->andWhere($qb->expr()->eq('appid', $qb->createNamedParameter(Application::APP_ID)))
 			->andWhere($keyExpression)
-			->execute();
+			->executeStatement();
 
 		return true;
 	}
@@ -147,7 +147,7 @@ class UserQueries {
 			->where($qb->expr()->eq('userid', $qb->createNamedParameter($userId)))
 			->andWhere($qb->expr()->eq('appid', $qb->createNamedParameter(Application::APP_ID)))
 			->andWhere($qb->expr()->eq('configkey', $qb->createNamedParameter('deletion')))
-			->execute();
+			->executeStatement();
 
 		return true;
 	}
@@ -159,7 +159,7 @@ class UserQueries {
 			->where($qb->expr()->eq('appid', $qb->createNamedParameter('nmcuser_oidc')))
 			->andWhere($qb->expr()->eq('configkey', $qb->createNamedParameter('migrated')));
 
-		$result = $qb->execute();
+		$result = $qb->executeQuery();
 		$column = (int)$result->fetchOne();
 		$result->closeCursor();
 
@@ -174,7 +174,7 @@ class UserQueries {
 
 		$qb->delete('preferences')
 			->where($qb->expr()->eq('userid', $qb->createNamedParameter($userId)))
-			->execute();
+			->executeStatement();
 
 		return true;
 	}
@@ -188,7 +188,7 @@ class UserQueries {
 			->andWhere($qb->expr()->eq('configkey', $qb->createNamedParameter($key)))
 			->setMaxResults(1);
 
-		$result = $qb->execute();
+		$result = $qb->executeQuery();
 		$value = $result->fetchOne();
 		$result->closeCursor();
 

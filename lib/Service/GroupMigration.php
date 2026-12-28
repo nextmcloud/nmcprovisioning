@@ -55,7 +55,7 @@ class GroupMigration {
 		$query = $this->db->getQueryBuilder();
 		$query->select('gid')
 			->from('groups');
-		$result = $query->execute();
+		$result = $query->executeQuery();
 		$groups = $result->fetchAll();
 		$result->closeCursor();
 		return $groups;
@@ -66,7 +66,7 @@ class GroupMigration {
 		$query->select($query->func()->count('userid'))
 			->from('preferences')
 			->where($query->expr()->eq('appid', $query->createNamedParameter('files')));
-		$users = $query->execute()->fetchAll()[0]["COUNT(`userid`)"];
+		$users = $query->executeQuery()->fetchAll()[0]["COUNT(`userid`)"];
 		var_dump("Migrating $users users");
 
 		for ($i = $offset; $i < $users; $i += $limit) {
@@ -141,7 +141,7 @@ class GroupMigration {
 
 		var_dump($query->getSQL());
 		//->andWhere("CAST(configvalue AS SIGNED) BETWEEN $quota - $range AND $quota + $range");
-		$result = $query->execute();
+		$result = $query->executeQuery();
 		$users = $result->fetchAll();
 		$result->closeCursor();
 		return $users;
